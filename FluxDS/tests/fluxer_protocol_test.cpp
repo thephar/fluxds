@@ -12,13 +12,13 @@
 
 int main() {
 	Fluxer::EndpointConfig endpoints;
-	assert(std::string(Fluxer::EndpointConfig::discoveryUrl()) == "https://fluxer.com/.well-known/fluxer");
-	assert(endpoints.api("/auth/login") == "https://fluxer.com/api/v1/auth/login");
-	assert(endpoints.gateway() == "wss://gateway.fluxer.com?v=1&encoding=json&compress=none");
-	assert(endpoints.webOrigin() == "https://fluxer.com");
-	assert(endpoints.webapp("") == "https://fluxer.com");
-	assert(endpoints.webapp("/login") == "https://fluxer.com/login");
-	assert(endpoints.webapp("login?desktop_handoff=1") == "https://fluxer.com/login?desktop_handoff=1");
+	assert(std::string(Fluxer::EndpointConfig::discoveryUrl()) == "https://fluxfur.com/.well-known/fluxer");
+	assert(endpoints.api("/auth/login") == "https://fluxfur.com/api/v1/auth/login");
+	assert(endpoints.gateway() == "wss://fluxfur.com/gateway?v=1&encoding=json&compress=none");
+	assert(endpoints.webOrigin() == "https://fluxfur.com");
+	assert(endpoints.webapp("") == "https://fluxfur.com");
+	assert(endpoints.webapp("/login") == "https://fluxfur.com/login");
+	assert(endpoints.webapp("login?desktop_handoff=1") == "https://fluxfur.com/login?desktop_handoff=1");
 
 	const std::string discovery = R"({
 		"endpoints": {
@@ -41,45 +41,45 @@ int main() {
 
 	const std::string migrated = R"({
 		"endpoints": {
-			"api": "https://web.fluxer.app/api",
-			"api_client": "https://web.fluxer.app/api",
-			"api_public": "https://fluxer.com/api",
+			"api": "https://fluxfur.com/api",
+			"api_client": "https://fluxfur.com/api",
+			"api_public": "https://fluxfur.com/api",
 			"api_transport": "https://transport.example/api",
-			"gateway": "wss://gateway.fluxer.com/",
-			"media": "https://fluxerusercontent.com/",
-			"static_cdn": "https://fluxerstatic.com/",
+			"gateway": "wss://fluxfur.com/gateway/",
+			"media": "https://fluxfur.com/media/",
+			"static_cdn": "https://fluxfur.com/",
 			"webapp": "https://fluxer.com/"
 		}
 	})";
 	assert(endpoints.applyDiscovery(migrated, error));
 	assert(error.empty());
-	assert(endpoints.api("/auth/login") == "https://fluxer.com/api/v1/auth/login");
-	assert(endpoints.gateway() == "wss://gateway.fluxer.com?v=1&encoding=json&compress=none");
-	assert(endpoints.webOrigin() == "https://fluxer.com");
-	assert(endpoints.webapp("/login?desktop_handoff=1") == "https://fluxer.com/login?desktop_handoff=1");
+	assert(endpoints.api("/auth/login") == "https://fluxfur.com/api/v1/auth/login");
+	assert(endpoints.gateway() == "wss://fluxfur.com/gateway?v=1&encoding=json&compress=none");
+	assert(endpoints.webOrigin() == "https://fluxfur.com");
+	assert(endpoints.webapp("/login?desktop_handoff=1") == "https://fluxfur.com/login?desktop_handoff=1");
 
 	const std::string trailingSlash = R"({
 		"endpoints": {
-			"api_public": "https://fluxer.com/api/",
-			"gateway": "wss://gateway.fluxer.com",
+			"api_public": "https://fluxfur.com/api/",
+			"gateway": "wss://fluxfur.com/gateway",
 			"media": "https://media.example",
 			"static_cdn": "https://static.example"
 		}
 	})";
 	assert(endpoints.applyDiscovery(trailingSlash, error));
-	assert(endpoints.api("/channels/1") == "https://fluxer.com/api/v1/channels/1");
-	assert(endpoints.webOrigin() == "https://fluxer.com");
+	assert(endpoints.api("/channels/1") == "https://fluxfur.com/api/v1/channels/1");
+	assert(endpoints.webOrigin() == "https://fluxfur.com");
 
 	const std::string alreadyVersioned = R"({
 		"endpoints": {
-			"api_public": "https://fluxer.com/api/v1/",
-			"gateway": "wss://gateway.fluxer.com",
+			"api_public": "https://fluxfur.com/api/v1/",
+			"gateway": "wss://fluxfur.com/gateway",
 			"media": "https://media.example",
 			"static_cdn": "https://static.example"
 		}
 	})";
 	assert(endpoints.applyDiscovery(alreadyVersioned, error));
-	assert(endpoints.api("/auth/login") == "https://fluxer.com/api/v1/auth/login");
+	assert(endpoints.api("/auth/login") == "https://fluxfur.com/api/v1/auth/login");
 
 	const std::string clientFallback = R"({
 		"endpoints": {
@@ -95,24 +95,24 @@ int main() {
 
 	const std::string apiFallback = R"({
 		"endpoints": {
-			"api": "https://fluxer.com/api",
-			"gateway": "wss://gateway.fluxer.com",
+			"api": "https://fluxfur.com/api",
+			"gateway": "wss://fluxer.com/gateway",
 			"media": "https://media.example",
 			"static_cdn": "https://static.example",
 			"webapp": "https://chat.example"
 		}
 	})";
 	assert(endpoints.applyDiscovery(apiFallback, error));
-	assert(endpoints.api("/auth/login") == "https://fluxer.com/api/v1/auth/login");
+	assert(endpoints.api("/auth/login") == "https://fluxfur.com/api/v1/auth/login");
 	assert(endpoints.webOrigin() == "https://chat.example");
 
 	const std::string injected =
-	    R"({"endpoints":{"api_public":"https://fluxer.com/api","gateway":"wss://gateway.fluxer.com","media":"https://media.example","static_cdn":"https://static.example","webapp":"https://evil.example\r\nX-Injected: 1"}})";
+	    R"({"endpoints":{"api_public":"https://fluxfur.com/api","gateway":"wss://fluxfur.com/gateway","media":"https://media.example","static_cdn":"https://static.example","webapp":"https://evil.example\r\nX-Injected: 1"}})";
 	assert(endpoints.applyDiscovery(injected, error));
 	assert(endpoints.webOrigin() == "https://chat.example");
 	assert(endpoints.webOrigin().find('\r') == std::string::npos);
 	assert(endpoints.webOrigin().find('\n') == std::string::npos);
-	assert(endpoints.api("/auth/login") == "https://fluxer.com/api/v1/auth/login");
+	assert(endpoints.api("/auth/login") == "https://fluxfur.com/api/v1/auth/login");
 
 	const std::string unsafePublic = R"({
 		"endpoints": {

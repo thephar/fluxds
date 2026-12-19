@@ -145,7 +145,7 @@ void AboutScreen::renderBottom(C3D_RenderTarget *target) {
 	y += 13.0f;
 	drawRichText(x + 8.0f, y, 0.5f, 0.36f, 0.36f, ScreenManager::colorLink(), "https://github.com/2b-zipper/TriCord");
 	y += 13.0f;
-	drawRichText(x + 8.0f, y, 0.5f, 0.36f, 0.36f, ScreenManager::colorLink(), "https://fluxer.com");
+	drawRichText(x + 8.0f, y, 0.5f, 0.36f, 0.36f, ScreenManager::colorLink(), "https://fluxfur.com");
 
 	y += 25.0f;
 	C2D_DrawRectSolid(x, y, 0.5f, 280.0f, 1.0f, ScreenManager::colorSeparator());

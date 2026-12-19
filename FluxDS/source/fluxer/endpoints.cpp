@@ -97,14 +97,14 @@ EndpointConfig &EndpointConfig::getInstance() {
 	return instance;
 }
 
-const char *EndpointConfig::discoveryUrl() { return "https://fluxer.com/.well-known/fluxer"; }
+const char *EndpointConfig::discoveryUrl() { return "https://fluxfur.com/.well-known/fluxer"; }
 
 void EndpointConfig::reset() {
-	apiBase = "https://fluxer.com/api/v1";
-	gatewayBase = "wss://gateway.fluxer.com";
-	mediaBase = "https://fluxerusercontent.com";
-	staticBase = "https://fluxerstatic.com";
-	webappBase = "https://fluxer.com";
+	apiBase = "https://fluxfur.com/api/v1";
+	gatewayBase = "wss://fluxfur.com/gateway";
+	mediaBase = "https://fluxfur.com/media";
+	staticBase = "https://fluxfur.com";
+	webappBase = "https://fluxfur.com";
 }
 
 bool EndpointConfig::applyDiscovery(const std::string &json, std::string &error) {
@@ -160,7 +160,7 @@ std::string EndpointConfig::webOrigin() const {
 	if (parseHttpsOrigin(webappBase, origin)) {
 		return origin;
 	}
-	return "https://fluxer.com";
+	return "https://fluxfur.com";
 }
 
 std::string EndpointConfig::webapp(const std::string &path) const { return join(webOrigin(), path); }
